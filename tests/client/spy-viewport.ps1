@@ -23,7 +23,10 @@ public static class HintViewport {
 '@
 }
 
-$scene = Start-LabScene -Role Scientist
+# Let opening special roles settle before providing a human cover identity.
+$null = Start-LabScene -Role Tutorial
+$null = Invoke-LabInput @{frames=300}
+$scene = Start-LabScene -Role Scientist -Round keep
 $actorId = $scene.me.id
 $null = Invoke-LabServer "/reinforcements spy $actorId" -Expect 'as the hidden GOC spy|already the GOC spy'
 $null = Invoke-LabInput @{frames=420}
@@ -53,3 +56,5 @@ try {
 } finally {
     Set-SpyViewport $initial.width $initial.height
 }
+$null = Start-LabScene -Role Tutorial -Round keep
+$null = Invoke-LabScreenshot -Name spy-cleared -Frames 90
