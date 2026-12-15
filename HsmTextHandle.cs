@@ -25,6 +25,7 @@ internal sealed class HsmTextHandle : ITextHandle
     private readonly List<object> _hints = new();
     private List<RenderedRow> _rows = new();
     private float? _designLeft;
+    private bool _forceUpdate, _fastUpdate;
     private bool _fastMembershipUpdate = true;
     private bool _forceMembershipUpdate = true;
     internal HsmTextHandle(HsmBackend backend, ReferenceHub hub, string group, string key)
@@ -53,6 +54,7 @@ internal sealed class HsmTextHandle : ITextHandle
         float x = ViewportLeft(designLeft);
         if (x == _rows[0].X || _backend.IsDestructed(_display)) return;
         _backend.SetX(_hints[0], x);
+        if (_forceUpdate) _backend.Update(_display, _fastUpdate);
         _rows[0].X = x;
     }
 
@@ -94,6 +96,8 @@ internal sealed class HsmTextHandle : ITextHandle
             _backend.Remove(_display, _hints[i], _group); _hints.RemoveAt(i); membershipChanged = true;
         }
         _rows = rows;
+        _fastUpdate = hsmFrame.FastUpdate;
+        _forceUpdate = hsmFrame.ForceUpdate;
         _fastMembershipUpdate = hsmFrame.FastMembershipUpdate;
         _forceMembershipUpdate = hsmFrame.ForceMembershipUpdate;
         if (membershipChanged && _forceMembershipUpdate) _backend.Update(_display, _fastMembershipUpdate);

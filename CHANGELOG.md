@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keep left-aligned HSM hints at their intended horizontal position on narrow screens, including during window resizing.
+
 ## 1.4.0
 
 - Add `Hints.KeyToken`: hint text that each client renders as its own bound key for a Server-Specific

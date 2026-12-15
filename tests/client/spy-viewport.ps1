@@ -28,8 +28,6 @@ $null = Start-LabScene -Role Tutorial
 $null = Invoke-LabInput @{frames=300}
 $scene = Start-LabScene -Role Scientist -Round keep
 $actorId = $scene.me.id
-$null = Invoke-LabServer "/reinforcements spy $actorId" -Expect 'as the hidden GOC spy|already the GOC spy'
-$null = Invoke-LabInput @{frames=420}
 $initial = (Invoke-LabInput @{frames=2}).screen
 $window = (Get-Process -Id $Context.ClientId).MainWindowHandle
 function Set-SpyViewport([int]$Width, [int]$Height) {
@@ -42,6 +40,9 @@ function Set-SpyViewport([int]$Width, [int]$Height) {
 }
 
 try {
+    Set-SpyViewport 1024 768
+    $null = Invoke-LabServer "/reinforcements spy $actorId" -Expect 'as the hidden GOC spy|already the GOC spy'
+    $null = Invoke-LabScreenshot -Name spy-initial-4-3 -Frames 420
     Set-SpyViewport 1280 720
     $null = Invoke-LabScreenshot -Name spy-wide -Frames 90
     Set-SpyViewport 1280 800
