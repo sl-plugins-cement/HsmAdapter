@@ -23,7 +23,7 @@ public static class HintViewport {
 '@
 }
 
-$scene = Start-LabScene -Role Scientist -At LCZ_CHECKPOINT_A
+$scene = Start-LabScene -Role Scientist
 $actorId = $scene.me.id
 $null = Invoke-LabServer "/reinforcements spy $actorId" -Expect 'as the hidden GOC spy|already the GOC spy'
 $null = Invoke-LabInput @{frames=420}
@@ -32,7 +32,8 @@ $window = (Get-Process -Id $Context.ClientId).MainWindowHandle
 function Set-SpyViewport([int]$Width, [int]$Height) {
     [HintViewport]::Resize($window, $Width, $Height)
     $null = Wait-LabCondition {
-        $screen = (Invoke-LabInput @{frames=2}).screen
+        param($receipt)
+        $screen = $receipt.screen
         $screen.width -eq $Width -and $screen.height -eq $Height
     } -Message "Framebuffer did not reach ${Width}x${Height}" -Seconds 6
 }
