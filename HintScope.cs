@@ -289,6 +289,7 @@ public sealed class HintScope : IDisposable
         foreach (var pair in _entries.ToArray())
             if (pair.Key.Hub == null) ForgetDisconnected(pair.Key.Hub);
             else if (pair.Value.Expires <= Time.realtimeSinceStartup) RemoveEntry(pair.Key.Hub, pair.Key.Key);
+            else if (pair.Value.Handle is HsmTextHandle hint) hint.RefreshViewport();
     }
     public void Dispose()
     {

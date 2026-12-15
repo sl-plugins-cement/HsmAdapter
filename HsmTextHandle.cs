@@ -19,20 +19,51 @@ internal sealed class HsmTextFrame : ITextFrame
 internal sealed class HsmTextHandle : ITextHandle
 {
     private readonly HsmBackend _backend;
+    private readonly ReferenceHub _hub;
     private readonly object _display;
     private readonly string _group, _key;
     private readonly List<object> _hints = new();
     private List<RenderedRow> _rows = new();
+    private float? _designLeft;
     private bool _fastMembershipUpdate = true;
     private bool _forceMembershipUpdate = true;
     internal HsmTextHandle(HsmBackend backend, ReferenceHub hub, string group, string key)
     {
+        _hub = hub;
         _backend = backend; _display = backend.Display(hub); _group = group; _key = key;
     }
+
+    // At 1080 units high, native Left starts 600 units left of centre. Keep the
+    // anchor's fraction of the viewport on narrow screens, without scaling glyphs.
+    private float ViewportLeft(float x)
+    {
+        const float designAspect = 16f / 9f;
+        const float center = 600f;
+        var sync = _hub.aspectRatioSync;
+        float aspect = sync == null ? designAspect : sync.AspectRatio;
+        return aspect >= 1f && aspect < designAspect
+            ? UnityEngine.Mathf.Round(center + (x - center) * (aspect / designAspect))
+            : x;
+    }
+
+    // Persistent objectives can outlive a resize without their owner resending them.
+    internal void RefreshViewport()
+    {
+        if (_designLeft is not float designLeft) return;
+        float x = ViewportLeft(designLeft);
+        if (x == _rows[0].X || _backend.IsDestructed(_display)) return;
+        _backend.SetX(_hints[0], x);
+        _rows[0].X = x;
+    }
+
     public void Update(ITextFrame frame)
     {
         var hsmFrame = (HsmTextFrame)frame;
         var rows = hsmFrame.Rows;
+        // Only HsmHintLayout supplies native Left, always as one (possibly multiline) hint.
+        _designLeft = rows.Count == 1 && rows[0].Alignment == HsmHorizontalAlignment.Left
+            ? rows[0].X : null;
+        if (_designLeft is float left) rows[0].X = ViewportLeft(left);
         bool inPlaceChanged = false;
         bool membershipChanged = false;
         for (int i = 0; i < rows.Count; i++)
