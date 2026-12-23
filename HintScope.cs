@@ -286,9 +286,10 @@ public sealed class HintScope : IDisposable
     }
     internal void Sweep()
     {
+        float now = Time.realtimeSinceStartup;
         foreach (var pair in _entries.ToArray())
             if (pair.Key.Hub == null) ForgetDisconnected(pair.Key.Hub);
-            else if (pair.Value.Expires <= Time.realtimeSinceStartup) RemoveEntry(pair.Key.Hub, pair.Key.Key);
+            else if (pair.Value.Expires <= now) RemoveEntry(pair.Key.Hub, pair.Key.Key);
             else if (pair.Value.Handle is HsmTextHandle hint)
             {
                 try { hint.RefreshViewport(); }

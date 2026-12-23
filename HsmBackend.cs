@@ -127,6 +127,9 @@ internal sealed class HsmBackend : ITextBackend, IRichNoticeBackend
 
     private static Assembly? EnabledAssembly()
     {
+        // Asked on every hint update. Reading an assembly's name builds a new AssemblyName, so look for the bound one first.
+        var bound = _instance?._assembly;
+        if (bound != null && PluginLoader.EnabledPlugins.Any(p => p.GetType().Assembly == bound)) return bound;
         var labPlugin = PluginLoader.EnabledPlugins.FirstOrDefault(p =>
             p.GetType().Assembly.GetName().Name == "HintServiceMeow");
         if (labPlugin != null) return labPlugin.GetType().Assembly;

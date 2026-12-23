@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Keep left-aligned HSM hints at their intended horizontal position on narrow screens, including during window resizing.
+- Reduce per-frame cost: the expiry sweep reads the clock once per pass, and hint updates no longer rebuild every enabled plugin's assembly name to find HintServiceMeow.
 
 ## 1.4.0
 
