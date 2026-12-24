@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.3
+
+- Keep left-aligned HSM hints at their intended horizontal position on narrow screens, including during window resizing.
+
 ## 1.4.2
 
 - Floor every HSM display it uses at a 0.1 s minimum update interval, so one player receives at most 10 composed

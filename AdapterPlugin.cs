@@ -93,7 +93,7 @@ public sealed class AdapterPlugin : Plugin
     public override string Name => "HsmAdapter";
     public override string Author => "sl-plugins-cement";
     public override string Description => "Owned, structured hint layouts backed by HintServiceMeow";
-    public override Version Version => new(1, 4, 2);
+    public override Version Version => new(1, 4, 3);
     public override Version RequiredApiVersion => new(LabApi.Features.LabApiProperties.CompiledVersion);
     public override LoadPriority Priority => LoadPriority.High;
     public override void Enable()

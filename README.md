@@ -93,8 +93,13 @@ replaces the reservation.
 
 For existing HSM layouts, `ShowHsm(player, key, new HsmHintLayout(richText, x, y, fontSize,
 anchor, alignment, syncSpeed, fastUpdate, lineHeight, hide, forceUpdate,
-forceMembershipUpdate, fastMembershipUpdate), duration)` keeps HSM coordinates,
-markup, alignment and parser behavior. `ShowHsmDynamic` takes `HsmDynamicLayout` with target X/Y
+forceMembershipUpdate, fastMembershipUpdate), duration)` uses HSM markup and alignment.
+For native `HsmHorizontalAlignment.Left`, author X on a 16:9 screen. On narrower screens the
+adapter keeps the left anchor at the same fraction of the viewport, including when a player
+resizes with a persistent hint visible. Font size, Y and line spacing stay fixed. Keep the
+text compact enough to fit beside the centre HUD. At 16:9 and wider the adapter uses X as given.
+Other alignments use the supplied HSM coordinates.
+`ShowHsmDynamic` takes `HsmDynamicLayout` with target X/Y
 for HSM overlap positioning. `ShowHsmAutoText` accepts a `Func<string>` callback that HSM polls
 on its own update schedule; the callback must tolerate that scheduling and HSM owns its errors;
 remove the key or dispose the scope to release it. These compatibility calls return `false` while
