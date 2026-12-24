@@ -190,6 +190,7 @@ internal sealed class HsmBackend : ITextBackend, IRichNoticeBackend
         Set(hint, row);
         return hint;
     }
+    internal void SetX(object hint, float x) => _x.SetValue(hint, x);
     internal void Set(object hint, RenderedRow row)
     {
         if (row.Dynamic)
@@ -198,7 +199,7 @@ internal sealed class HsmBackend : ITextBackend, IRichNoticeBackend
         }
         else
         {
-            _x.SetValue(hint, row.X); _y.SetValue(hint, row.Y);
+            SetX(hint, row.X); _y.SetValue(hint, row.Y);
             _anchor.SetValue(hint, _anchors[(int)row.Anchor]);
             _alignment.SetValue(hint, _alignments[(int)row.Alignment] ??
                 throw new MissingMemberException("HSM " + row.Alignment + " alignment"));
