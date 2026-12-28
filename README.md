@@ -181,3 +181,7 @@ real-client verification; this is not a general TextMeshPro layout engine.
 `ShowRaw` retains caller-owned HSM rich text and coordinates. It shares ownership and expiry,
 but makes no casing, wrapping, spacing or markup-safety guarantee. Existing providers can remain
 in place while individual features migrate.
+
+## License
+
+[MIT](LICENSE)
